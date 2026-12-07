@@ -3,13 +3,16 @@
 # Hasła to atrapy, tylko do zajęć.
 name: lab04
 
+volumes:
+  mongodb-data:
 services:
   web:
     build: ../../app/todos/frontend
     ports:
       - "3000:8080"            # host 3000 -> nginx w kontenerze na 8080
     depends_on:
-      - api
+      api:
+        condition: service_healthy
 
   api:
     build: ../../app/todos/backend
@@ -18,6 +21,12 @@ services:
       MONGODB_URI: mongodb://root:changeme-mongo@mongo:27017/todos?authSource=admin
     depends_on:
       - mongo
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3001/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
 
   mongo:
     image: mongo:7.0
@@ -25,6 +34,32 @@ services:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: changeme-mongo
     # krok 3: wolumen na dane
+    volumes:
+      - mongodb-data:/data/db
     # krok 4: healthcheck
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
 
 # krok 5: usługa mongo-express w profilu debug
+
+  mongo-express:
+    image: mongo-express:1.0.2-20-alpine3.19
+    container_name: lab04-mongo-express
+    ports:
+      - "8081:8081"
+    profiles:
+      - debug
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://root:changeme-mongo@mongo:27017/?authSource=admin
+      ME_CONFIG_BASICAUTH: "true"
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: changeme-panel
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped

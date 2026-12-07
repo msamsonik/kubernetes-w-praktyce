@@ -6,7 +6,7 @@ const port = process.env.PORT || 3000;
 const version = process.env.APP_VERSION || '1.0.0';
 
 app.get('/', (req, res) => {
-  res.send(`Hello z Node.js w kontenerze! Wersja ${version}, host ${os.hostname()}\n`);
+  res.send(`Hello z Node.js w kontenerze 1! Wersja ${version}, host ${os.hostname()}\n`);
 });
 
 // Endpoint do HEALTHCHECK (krok dla chętnych)
