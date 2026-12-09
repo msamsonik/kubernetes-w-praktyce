@@ -42,6 +42,13 @@ kubectl explain pod.spec
 kubectl explain deployment.spec.strategy
 ```
 - Zapisz **wersję serwera** (`Server Version`). Wersję samego klienta pokazuje `kubectl version --client`.
+--
+Client Version: v1.37.3
+Kustomize Version: v5.8.1
+Server Version: v1.35.9-eks-91f89a9
+Warning: version difference between client (1.37) and server (1.35) exceeds the supported minor version skew of +/-1
+--
+
 - Ile typów zasobów zna klaster? Które z nich **nie** należą do żadnego namespace?
 - Co oznaczają pola `type` i `rollingUpdate` w strategii Deploymentu?
 
@@ -63,6 +70,10 @@ kubectl get events --field-selector type=Warning
 - Jakie kroki przeszedł `lab05-ping` od `Scheduled` do `Started`?
 - Jaki jest powód problemu z `lab05-zly`? Znajdź go w zdarzeniach, nie w `get pods`.
 
+--
+ Failed to pull image "busybox:0.0-nie-ma-takiego": rpc error: code = NotFound desc = failed to pull and unpack image "docker.io/library/busybox:0.0-nie-ma-takiego": failed to resolve reference "docker.io/library/busybox:0.0-nie-ma-takiego": docker.io/library/busybox:0.0-nie-ma-takiego: not found
+ --
+
 ### Krok 4. Węzły i Twoje limity
 ```bash
 kubectl get nodes -o wide
@@ -72,7 +83,36 @@ kubectl describe resourcequota
 - Odczytaj kolumny `VERSION`, `CONTAINER-RUNTIME`, `INTERNAL-IP`.
 - Ile CPU i pamięci możesz jeszcze zarezerwować w swoim namespace?
 
+--
+samsmie@DESKTOP-HPG9:/mnt/c/DANE/szkolenie/git/kubernetes-w-praktyce/labs/lab05-kubectl$ kubectl get nodes -o wide
+NAME                                            STATUS   ROLES    AGE   VERSION               INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                        KERNEL-VERSION                     CONTAINER-RUNTIME
+ip-10-42-13-39.eu-central-1.compute.internal    Ready    <none>   26h   v1.35.9-eks-9adbfea   10.42.13.39    <none>        Amazon Linux 2023.12.20261118   6.12.115-140.210.amzn2023.x86_64   containerd://2.3.7+unknown
+ip-10-42-18-121.eu-central-1.compute.internal   Ready    <none>   26h   v1.35.9-eks-9adbfea   10.42.18.121   <none>        Amazon Linux 2023.12.20261118   6.12.115-140.210.amzn2023.x86_64   containerd://2.3.7+unknown
+ip-10-42-35-142.eu-central-1.compute.internal   Ready    <none>   26h   v1.35.9-eks-9adbfea   10.42.35.142   <none>        Amazon Linux 2023.12.20261118   6.12.115-140.210.amzn2023.x86_64   containerd://2.3.7+unknown
+samsmie@DESKTOP-HPG9:/mnt/c/DANE/szkolenie/git/kubernetes-w-praktyce/labs/lab05-kubectl$ kubectl auth can-i create deployments
+yes
+samsmie@DESKTOP-HPG9:/mnt/c/DANE/szkolenie/git/kubernetes-w-praktyce/labs/lab05-kubectl$ kubectl describe resourcequota
+Name:                   kursant
+Namespace:              mieczyslaw
+Resource                Used  Hard
+--------                ----  ----
+limits.cpu              100m  3
+limits.memory           64Mi  4Gi
+persistentvolumeclaims  0     6
+pods                    2     25
+requests.cpu            20m   1
+requests.memory         32Mi  2Gi
+requests.storage        0     30Gi
+services                0     10
+services.loadbalancers  0     1
+services.nodeports      0     3
+--
+
 **SUKCES:** na czacie wersja serwera, runtime węzłów (np. `containerd://2.x`) i liczba typów zasobów z `api-resources`.
+
+Server Version: v1.35.9-eks-91f89a9
+containerd://2.3.7+unknown
+193
 
 ---
 

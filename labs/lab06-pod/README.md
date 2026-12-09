@@ -31,6 +31,9 @@ kubectl describe pod lab06-web
 kubectl logs lab06-web
 ```
 - Na którym węźle działa pod i jaki ma IP?
+--
+Normal  Scheduled  27s   default-scheduler  Successfully assigned mieczyslaw/lab06-web to ip-10-42-18-121.eu-central-1.compute.internal
+--
 
 ### Krok 2. Trzy kolejne pody
 1. `lab06-duo` — dwa kontenery: `nginx` (`nginx:1.30`, port 80) i `busybox` (`busybox:1.37`, komenda, która zapisuje `index.html` do wspólnego wolumenu (np. zamontowanego w `/shared`), a potem `sleep 3600`, np. `sh -c 'echo "witaj z busyboxa" > /shared/index.html; sleep 3600'`). Wspólny wolumen `emptyDir`: busybox zapisuje `index.html`, nginx go serwuje.
