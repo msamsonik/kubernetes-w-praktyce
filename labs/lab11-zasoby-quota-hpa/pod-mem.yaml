@@ -1,0 +1,17 @@
+# pod-mem.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mem
+spec:
+  containers:
+  - name: mem
+    image: busybox:1.37
+    command: ["sh", "-c", "tail /dev/zero"]
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        cpu: 100m
+        memory: 64Mi

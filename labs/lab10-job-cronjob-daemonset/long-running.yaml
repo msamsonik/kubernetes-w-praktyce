@@ -1,0 +1,23 @@
+# long-running.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: long-running
+spec:
+  schedule: "* * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 600
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: worker
+            image: busybox:1.37
+            command: ["sh", "-c", "echo \"Start: $(date)\"; sleep 90; echo \"Koniec: $(date)\""]
+            resources:
+              requests: {cpu: 10m, memory: 16Mi}
+              limits: {cpu: 100m, memory: 32Mi}
