@@ -37,7 +37,7 @@ Gdzie śledzić DevOps, AI w DevOps i Kubernetesa po szkoleniu: [zrodla.md](zrod
 >>>>>>> upstream/main
 =======
 | [`k8s/10-rbac/`](k8s/10-rbac/) | 4 | [RBAC, ServiceAccount, użytkownik z certyfikatem](k8s/10-rbac/README.md), [droga żądania, symulator can-i, ServiceAccount](k8s/10-rbac/rbac.html) (HTML), [jak klaster wie, kim jesteś: zwykły Kubernetes a EKS](k8s/10-rbac/uwierzytelnianie.html) (HTML) |
-| [`k8s/11-bezpieczenstwo/`](k8s/11-bezpieczenstwo/) | 4 | [bezpieczeństwo i sieć](k8s/11-bezpieczenstwo/README.md) |
+| [`k8s/11-bezpieczenstwo/`](k8s/11-bezpieczenstwo/) | 4 | [bezpieczeństwo i sieć](k8s/11-bezpieczenstwo/README.md), [diagnostyka sieci: droga pakietu, komunikat → warstwa, symulator NetworkPolicy, logi odrzuceń w CNI](k8s/11-bezpieczenstwo/siec-diagnostyka.html) (HTML) |
 | [`k8s/12-crd/`](k8s/12-crd/) | 4 | [CRD: własny typ w API, kontroler i operator](k8s/12-crd/README.md) (z [wersjami API: alpha, beta, v1](k8s/12-crd/README.md#wersje-api-alpha-beta-v1)), [jak działa CRD: diagramy i symulator](k8s/12-crd/crd.html) (HTML) |
 | [`prezentacja/`](prezentacja/) | 1–5 | slajdy w PDF: [dzień 1](prezentacja/Docker-K8s-D1.pdf), [dzień 2](prezentacja/Docker-K8s-D2.pdf), [dzień 3](prezentacja/Docker-K8s-D3.pdf), [dzień 4](prezentacja/Docker-K8s-D4.pdf) |
 >>>>>>> upstream/main:docs/README.md
